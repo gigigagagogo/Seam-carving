@@ -1,7 +1,10 @@
+#include "alg1.h"
+#include "alg2.h"
 #include "stb_image.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include "readImage.h"
+
 
 int main(int argc, char **argv){
 	if (argc == 1) {
@@ -11,5 +14,15 @@ int main(int argc, char **argv){
 		printf("Inserire max 1 argomento\n");
 		return 1;
 	}
-	gradientTransform(readImage(argv[1]));
+
+	Image img = readImage(argv[1]);
+	int *E = gradientTransform(img);
+
+	Val_opt seamResult = seamVerticale(E, img.w, img.h);	
+
+	int *Seam = buildOptValVertical(seamResult, img.w, img.h);
+
+	for (int i = 0; i < img.h; i++) {
+		printf ("%d\n", Seam[i]);
+	}
 }

@@ -1,3 +1,7 @@
-build/main.o: src/main.c inc/stb_image.h inc/readImage.h
+build/main.o: src/main.c inc/alg1.h inc/alg2.h inc/alg1.h inc/stb_image.h \
+ inc/readImage.h
+inc/alg1.h:
+inc/alg2.h:
+inc/alg1.h:
 inc/stb_image.h:
 inc/readImage.h:
