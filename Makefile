@@ -1,5 +1,6 @@
 CC = gcc
-CFLAGS = -Wall -g -MMD -MP
+INCDIR = inc
+CFLAGS = -Wall -g -MMD -MP -I$(INCDIR)
 SRCDIR = src
 OBJDIR = build
 TARGET = main
@@ -9,7 +10,7 @@ OBJ = $(SRC:$(SRCDIR)/%.c=$(OBJDIR)/%.o)
 DEP = $(OBJ:.o=.d)
 
 $(TARGET): $(OBJ)
-	$(CC) $(CFLAGS) -o $(TARGET) $(OBJ)
+	$(CC) $(CFLAGS) -o $(TARGET) $(OBJ) -lm
 
 $(OBJDIR)/%.o: $(SRCDIR)/%.c | $(OBJDIR)
 	$(CC) $(CFLAGS) -c $< -o $@

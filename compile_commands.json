@@ -1,0 +1,47 @@
+[
+  {
+    "arguments": [
+      "/usr/bin/gcc",
+      "-Wall",
+      "-g",
+      "-Iinc",
+      "-c",
+      "-o",
+      "build/main.o",
+      "src/main.c"
+    ],
+    "directory": "/home/robert/Seam-carving",
+    "file": "/home/robert/Seam-carving/src/main.c",
+    "output": "/home/robert/Seam-carving/build/main.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/gcc",
+      "-Wall",
+      "-g",
+      "-Iinc",
+      "-c",
+      "-o",
+      "build/readImage.o",
+      "src/readImage.c"
+    ],
+    "directory": "/home/robert/Seam-carving",
+    "file": "/home/robert/Seam-carving/src/readImage.c",
+    "output": "/home/robert/Seam-carving/build/readImage.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/gcc",
+      "-Wall",
+      "-g",
+      "-Iinc",
+      "-c",
+      "-o",
+      "build/stb_image.o",
+      "src/stb_image.c"
+    ],
+    "directory": "/home/robert/Seam-carving",
+    "file": "/home/robert/Seam-carving/src/stb_image.c",
+    "output": "/home/robert/Seam-carving/build/stb_image.o"
+  }
+]
