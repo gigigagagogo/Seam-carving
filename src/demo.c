@@ -1,3 +1,5 @@
+#include "alg1.h"
+#include "readImage.h"
 #define STB_IMAGE_WRITE_IMPLEMENTATION
 #include "stb_image_write.h"
 #include <stdio.h>
@@ -52,4 +54,33 @@ void showEdges(int *E, int w, int h) {
 	
 	stbi_write_jpg("output.jpg", w, h, 1, G, 90);
 	free(G);
+}
+void showVerticalSeam(Image img, int *opt) {
+	int n = img.w * img.h;
+
+	Pixel *S = malloc(n * sizeof(Pixel));
+	if (S == NULL) {
+		printf("Errore di allocazione in memoria!\n");
+		return;
+	}
+
+	for (int j = 0; j < img.h; j++) {
+		for (int i = 0; i < img.w; i++) {
+			int pixelIndex = j * img.w + i;
+			S[pixelIndex].r = img.rgbPixel[pixelIndex].r;
+			S[pixelIndex].g = img.rgbPixel[pixelIndex].g;
+			S[pixelIndex].b = img.rgbPixel[pixelIndex].b;
+		}
+	}
+
+	for (int riga = img.h - 1; riga >= 0; riga--) {
+		int pixelIndex = riga * img.w + opt[riga];
+			S[pixelIndex].r = 255;
+			S[pixelIndex].g = 0;
+			S[pixelIndex].b = 0;
+
+	}
+
+	stbi_write_jpg("output2.jpg", img.w, img.h, 3, S, 90);
+	free(S);
 }
