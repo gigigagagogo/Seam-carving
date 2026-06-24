@@ -4,7 +4,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "readImage.h"
-
+#include <demo.h>
 
 int main(int argc, char **argv){
 	if (argc == 1) {
@@ -25,4 +25,9 @@ int main(int argc, char **argv){
 	for (int i = 0; i < img.h; i++) {
 		printf ("%d\n", Seam[i]);
 	}
+
+	showEdges(E, img.w, img.h);	
+	system("xdg-open test.jpg");
+	system("xdg-open output.jpg");
+
 }
