@@ -14,7 +14,11 @@ int *buildOptValVertical(Val_opt seamResult, int w, int h) {
 	int col_corrente = seamResult.arrivo;
 	for (int i = h - 1; i >= 0; i--) {
 		Seam[i] = col_corrente;
-		col_corrente = seamResult.P[i * w + col_corrente];
+	
+		if (i > 0) {
+			col_corrente = seamResult.P[i * w + col_corrente];
+		}		
+
 	}
 	return Seam;
 }
@@ -28,7 +32,11 @@ int *buildOptValOrizzontal(Val_opt seamResult, int w, int h) {
 	int riga_corrente = seamResult.arrivo;
 	for (int j = w - 1; j >= 0; j--) {
 		Seam[j] = riga_corrente;
-		riga_corrente = seamResult.P[riga_corrente * w + j];
+	
+		if (j > 0) {
+			riga_corrente = seamResult.P[riga_corrente * w + j];
+		}		
+
 	}
 	return Seam;
 }

@@ -1,6 +1,6 @@
 CC = gcc
 INCDIR = inc
-CFLAGS = -Wall -g -MMD -MP -I$(INCDIR)
+CFLAGS = -Wall -g -O2 -MMD -MP -I$(INCDIR)
 SRCDIR = src
 OBJDIR = build
 TARGET = main

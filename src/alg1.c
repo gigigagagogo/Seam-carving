@@ -64,6 +64,7 @@ Val_opt seamVerticale(int *E, int w, int h) {
 	return seamResult;
 }
 
+
 Val_opt seamOrizzontale(int *E, int w, int h) {
 	Val_opt seamResult;	
 

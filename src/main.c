@@ -1,35 +1,80 @@
-#include "alg1.h"
-#include "alg2.h"
 #include "stb_image.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include "readImage.h"
-#include <demo.h>
+#include <string.h>
+#include "shrink.h"
+#include "benchmark.h"
 
-int main(int argc, char **argv){
+void printMenu() {
+	printf("*----------------------------*\n");
+	printf("* 1) Resize immagine         *\n");
+	printf("* 2) Benchmark               *\n");
+	printf("* 3) Esci                    *\n");
+	printf("*----------------------------*\n");
+}
+
+void printMenuBenchmark() {
+	printf("*----------------------------*\n");
+	printf("* 1) Tempo di esecuzione     *\n");
+	printf("* 2) Memoria occupata        *\n");
+	printf("*----------------------------*\n");
+}
+
+void simulazione(Image *img) {
+	while (1) {
+		printMenu();
+		int x;
+		int y;
+		printf("Scegli opzione: ");
+		scanf("%d", &x);
+		printf("\n");
+		switch (x) {
+			case 1:
+				shrink(img);
+				break;
+			case 2:
+				printMenuBenchmark();
+				printf("Scegli opzione: ");
+				scanf("%d", &y);
+				switch (y) {
+					case 1:
+						benchmarkTempo();
+						break;
+					case 2:
+						benchmarkMemoria();
+						break;
+					default:
+						printf("Input non valido!\n");
+						break;
+				}
+				break;
+			case 3:
+				printf("Exit!\n");
+				return;
+			default:
+				printf("Input non valido!\n");
+				break;
+		}
+	}
+}
+
+int main(int argc, char **argv) {
 	if (argc == 1) {
 		printf("Specificare percorso immagine\n");
 		return 1;
-	}else if(argc > 2){
+	} else if (argc > 2) {
 		printf("Inserire max 1 argomento\n");
 		return 1;
 	}
 
 	Image img = readImage(argv[1]);
-	int *E = gradientTransform(img);
-
-	Val_opt seamResult = seamVerticale(E, img.w, img.h);	
-	
-	int *Seam = buildOptValVertical(seamResult, img.w, img.h);
-
-	for (int i = 0; i < img.h; i++) {
-		printf ("%d\n", Seam[i]);
+	if (img.rgbPixel == NULL) {
+		return 1;
 	}
 
-	showEdges(E, img.w, img.h);
-	showVerticalSeam(img, Seam);
-	system("xdg-open test.jpg");
-	system("xdg-open output.jpg");
-	system("xdg-open output2.jpg");
+	simulazione(&img);
 
+	free(img.rgbPixel);
+	return 0;
 }

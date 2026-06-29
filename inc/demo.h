@@ -1,11 +1,11 @@
 #ifndef DEMO_H
 #define DEMO_H
 
-#include <readImage.h>
-
+#include "readImage.h"
 int compareInt(const void *a, const void *b); 
 void showEdges(int *E, int w, int h);
 void showVerticalSeam(Image img, int *opt);
+void salvaImmagine(Image *img, const char *filename);
 #endif
 
 

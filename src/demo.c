@@ -1,4 +1,3 @@
-#include "alg1.h"
 #include "readImage.h"
 #define STB_IMAGE_WRITE_IMPLEMENTATION
 #include "stb_image_write.h"
@@ -7,6 +6,9 @@
 
 int compareInt(const void *a, const void *b) {
     return (*(int *)a - *(int *)b);
+}
+void salvaImmagine(Image *img, const char *filename) {
+	stbi_write_jpg(filename, img->w, img->h, 3, img->rgbPixel, 90);
 }
 
 void showEdges(int *E, int w, int h) {

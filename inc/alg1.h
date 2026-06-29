@@ -9,6 +9,8 @@ typedef struct {
 }Val_opt;
 
 Val_opt seamVerticale(int *E, int w, int h);
+Val_opt seamVerticaleOpt(int *E, int w, int h);
 Val_opt seamOrizzontale(int *E, int w, int h);
+Val_opt seamOrizzontaleOpt(int *E, int w, int h);
 #endif
 

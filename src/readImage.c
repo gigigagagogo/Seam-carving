@@ -3,7 +3,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-Image readImage(char *imageName) {
+Image readImage(const char *imageName) {
 	Image img;
 	img.w = 0;
 	img.h = 0;
@@ -37,7 +37,7 @@ Image readImage(char *imageName) {
         		img.rgbPixel[pixelIndex].g = raw_image[rawIndex + 1];
         		img.rgbPixel[pixelIndex].b = raw_image[rawIndex + 2];
 
-			printf("pos [%d, %d] : [%d, %d, %d]\n", j, i, img.rgbPixel[j * img.w + i].r, img.rgbPixel[j * img.w + i].g, img.rgbPixel[j * img.w + i].b);
+			// printf("pos [%d, %d] : [%d, %d, %d]\n", j, i, img.rgbPixel[j * img.w + i].r, img.rgbPixel[j * img.w + i].g, img.rgbPixel[j * img.w + i].b);
 		}
 	}
 
@@ -91,7 +91,7 @@ int * gradientTransform(Image img) {
 			int eb = abs(gxB) + abs(gyB);
 
 			E[j * img.w + i] = er + eg + eb;
-			printf("[%d]\n", E[j*img.w+i]);
+			// printf("[%d]\n", E[j*img.w+i]);
 }
 	}
 

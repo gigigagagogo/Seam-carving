@@ -11,7 +11,7 @@ typedef struct{
 	Pixel *rgbPixel;
 } Image;
 
-Image readImage(char *fileName);
+Image readImage(const char *fileName);
 
 int * gradientTransform(Image img);
 
