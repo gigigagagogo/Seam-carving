@@ -1,14 +1,32 @@
 #include <stdio.h>
-
+#include <stdlib.h>
+#include <string.h>
 #include "alg1.h"
 #include "alg2.h"
 #include "stb_image.h"
-#include <stdio.h>
-#include <stdlib.h>
 #include "readImage.h"
 #include "demo.h"
-#include <string.h>
 #include "shrink.h"
+
+// --- FUNZIONE CROSS-PLATFORM PER APRIRE LE IMMAGINI ---
+void apri_immagine(const char* filename) {
+    char comando[256];
+#ifdef _WIN32
+    // Se compilato su Windows Nativo (MinGW)
+    sprintf(comando, "explorer.exe %s", filename);
+#elif __APPLE__
+    // Se compilato su macOS
+    sprintf(comando, "open %s", filename);
+#else
+    // Se compilato su Linux o WSL. 
+    // L'operatore '||' in Bash significa: "Se il primo comando fallisce, prova il secondo".
+    // I '2>/dev/null' nascondono gli avvisi di errore brutti nel terminale.
+    sprintf(comando, "xdg-open %s 2>/dev/null || explorer.exe %s 2>/dev/null", filename, filename);
+#endif
+    system(comando);
+}
+// ------------------------------------------------------
+
 
 void rimuoviSeamVerticale(Image *img, Val_opt seamResult) {
 	int w = img->w;
@@ -88,16 +106,19 @@ void shrink(Image *img) {
 		return;
 	}
 
-	system("xdg-open test.jpg");
+	// Utilizzo della nuova funzione OS-aware
+	apri_immagine("test.jpg");
 
 	int *E_demo = gradientTransform(*img);
 	showEdges(E_demo, img->w, img->h);
-	system("xdg-open output.jpg");
+	
+	apri_immagine("output.jpg");
 
 	Val_opt seamDemo = seamVerticale(E_demo, img->w, img->h);
 	int *optDemo = buildOptValVertical(seamDemo, img->w, img->h);
 	showVerticalSeam(*img, optDemo);
-	system("xdg-open output2.jpg");
+	
+	apri_immagine("output2.jpg");
 
 	free(E_demo); free(seamDemo.M); free(seamDemo.P); free(optDemo);
 
@@ -141,5 +162,6 @@ void shrink(Image *img) {
 	printf("Ridimensionamento completato: nuova dimensione %d x %d\n", img->w, img->h);
 
 	salvaImmagine(img, "output3.jpg");
-	system("xdg-open output3.jpg");
+	
+	apri_immagine("output3.jpg");
 }

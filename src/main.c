@@ -21,7 +21,7 @@ void printMenuBenchmark() {
 	printf("*----------------------------*\n");
 }
 
-void simulazione(Image *img) {
+void simulazione() {
 	while (1) {
 		printMenu();
 		int x;
@@ -31,7 +31,17 @@ void simulazione(Image *img) {
 		printf("\n");
 		switch (x) {
 			case 1:
-				shrink(img);
+				char percorso_immagine[256];
+				printf("Specificare percorso immagine: ");
+				scanf("%255s", percorso_immagine);
+				
+				Image img = readImage(percorso_immagine);
+				if (img.rgbPixel == NULL) {
+					printf("Errore nel caricamento dell'immagine!\n");
+				} else {
+					shrink(&img);
+					free(img.rgbPixel);
+				}
 				break;
 			case 2:
 				printMenuBenchmark();
@@ -59,22 +69,7 @@ void simulazione(Image *img) {
 	}
 }
 
-int main(int argc, char **argv) {
-	if (argc == 1) {
-		printf("Specificare percorso immagine\n");
-		return 1;
-	} else if (argc > 2) {
-		printf("Inserire max 1 argomento\n");
-		return 1;
-	}
-
-	Image img = readImage(argv[1]);
-	if (img.rgbPixel == NULL) {
-		return 1;
-	}
-
-	simulazione(&img);
-
-	free(img.rgbPixel);
+int main() {
+	simulazione();
 	return 0;
 }
