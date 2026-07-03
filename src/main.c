@@ -14,6 +14,14 @@ void printMenu() {
 	printf("*----------------------------*\n");
 }
 
+void printResizeMenu() {
+	printf("*----------------------------*\n");
+	printf("* 1) Resize Standard         *\n");
+	printf("* 2) Resize Ottimizzato      *\n");
+	printf("*----------------------------*\n");
+
+}
+
 void printMenuBenchmark() {
 	printf("*----------------------------*\n");
 	printf("* 1) Tempo di esecuzione     *\n");
@@ -31,6 +39,8 @@ void simulazione(Image *img) {
 		printf("\n");
 		switch (x) {
 			case 1:
+				printf("");
+				printMenuBenchmark();	
 				shrink(img);
 				break;
 			case 2:
