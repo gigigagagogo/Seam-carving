@@ -23,4 +23,7 @@ $(OBJDIR):
 clean:
 	rm -rf $(OBJDIR) $(TARGET)
 
-.PHONY: clean
+massif: $(TARGET)
+	./scripts/run_massif.sh
+
+.PHONY: clean massif

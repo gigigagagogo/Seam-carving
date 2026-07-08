@@ -88,3 +88,22 @@ void benchmarkMemoria() {
         if (img.rgbPixel != NULL) free(img.rgbPixel);
     }
 }
+
+void benchmarkMemoriaSingola(const char *fileName, int ottimizzato) {
+    Image img = readImage(fileName);
+    if (img.rgbPixel == NULL) {
+        fprintf(stderr, "Errore nel caricamento di %s\n", fileName);
+        return;
+    }
+
+    int *E = gradientTransform(img);
+    Val_opt res = ottimizzato ? seamVerticaleOpt(E, img.w, img.h)
+                               : seamVerticale(E, img.w, img.h);
+
+    free(E);
+    free(img.rgbPixel);
+    if (res.M != NULL) {
+        free(res.M);
+        free(res.P);
+    }
+}
