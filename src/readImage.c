@@ -36,8 +36,6 @@ Image readImage(const char *imageName) {
         		img.rgbPixel[pixelIndex].r = raw_image[rawIndex + 0];
         		img.rgbPixel[pixelIndex].g = raw_image[rawIndex + 1];
         		img.rgbPixel[pixelIndex].b = raw_image[rawIndex + 2];
-
-			// printf("pos [%d, %d] : [%d, %d, %d]\n", j, i, img.rgbPixel[j * img.w + i].r, img.rgbPixel[j * img.w + i].g, img.rgbPixel[j * img.w + i].b);
 		}
 	}
 
@@ -91,7 +89,6 @@ int * gradientTransform(Image img) {
 			int eb = abs(gxB) + abs(gyB);
 
 			E[j * img.w + i] = er + eg + eb;
-			// printf("[%d]\n", E[j*img.w+i]);
 }
 	}
 

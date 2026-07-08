@@ -11,7 +11,7 @@ void salvaImmagine(Image *img, const char *filename) {
 	stbi_write_jpg(filename, img->w, img->h, 3, img->rgbPixel, 90);
 }
 
-void showEdges(int *E, int w, int h) {
+void showEdges(int *E, int w, int h, const char *outPath) {
 	int *temp = malloc(w * h * sizeof(int));
 	
 	if (temp == NULL) {
@@ -41,7 +41,7 @@ void showEdges(int *E, int w, int h) {
 
 	if (max == min) {
      		for (int i = 0; i < d; i++) G[i] = 0;
-        	stbi_write_jpg("output.jpg", w, h, 1, G, 90);
+        	stbi_write_jpg(outPath, w, h, 1, G, 90);
 		free(G);
 		return;
     	}
@@ -54,10 +54,10 @@ void showEdges(int *E, int w, int h) {
         	}
     	}
 	
-	stbi_write_jpg("output.jpg", w, h, 1, G, 90);
+	stbi_write_jpg(outPath, w, h, 1, G, 90);
 	free(G);
 }
-void showVerticalSeam(Image img, int *opt) {
+void showVerticalSeam(Image img, int *opt, const char *outPath) {
 	int n = img.w * img.h;
 
 	Pixel *S = malloc(n * sizeof(Pixel));
@@ -83,6 +83,6 @@ void showVerticalSeam(Image img, int *opt) {
 
 	}
 
-	stbi_write_jpg("output2.jpg", img.w, img.h, 3, S, 90);
+	stbi_write_jpg(outPath, img.w, img.h, 3, S, 90);
 	free(S);
 }

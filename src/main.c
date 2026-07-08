@@ -5,6 +5,7 @@
 #include <string.h>
 #include "shrink.h"
 #include "benchmark.h"
+#include "input.h"
 
 void printMenu() {
 	printf("*----------------------------*\n");
@@ -27,7 +28,7 @@ void simulazione() {
 		int x;
 		int y;
 		printf("Scegli opzione: ");
-		scanf("%d", &x);
+		if (!leggiIntero(&x)) x = -1;
 		printf("\n");
 		switch (x) {
 			case 1:
@@ -39,14 +40,14 @@ void simulazione() {
 				if (img.rgbPixel == NULL) {
 					printf("Errore nel caricamento dell'immagine!\n");
 				} else {
-					shrink(&img);
+					shrink(&img, percorso_immagine);
 					free(img.rgbPixel);
 				}
 				break;
 			case 2:
 				printMenuBenchmark();
 				printf("Scegli opzione: ");
-				scanf("%d", &y);
+				if (!leggiIntero(&y)) y = -1;
 				switch (y) {
 					case 1:
 						benchmarkTempo();
